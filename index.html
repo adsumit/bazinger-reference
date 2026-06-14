@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport: makes phones report their real CSS width so the media queries apply -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bazinger</title>
+    <link rel="stylesheet" href="css/fontawesome.css">
+    <link rel="stylesheet" href="css/brands.css">
+    <link rel="stylesheet" href="css/duotone.css">
+    <link rel="stylesheet" href="css/solid.css">
+    <link rel="stylesheet" href="css/regular.css">
+    <link rel="stylesheet" href="css/my.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!--========================================================= HEADER (over hero) -->
+<header class="site-header fullbleed">
+    <div class="center nav-inner">
+        <!-- Text logo in Droid Sans Bold: "ba" white + "zinger" blue, signal arc above -->
+        <a class="logo" href="#">
+            <i class="arc fas fa-wifi"></i>
+            <span class="logo-text"><span class="ba">ba</span><span class="zinger">zinger</span></span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-menu">
+            <li><a class="active" data-label="HOME" href="#">HOME</a></li>
+            <li><a data-label="Features" href="#">Features</a></li>
+            <li><a data-label="Gallery" href="#">Gallery</a></li>
+            <li><a data-label="Video" href="#">Video</a></li>
+            <li><a data-label="PriceS" href="#">PriceS</a></li>
+            <li><a data-label="Testimonials" href="#">Testimonials</a></li>
+            <li><a data-label="DOWNLOAD" href="#">DOWNLOAD</a></li>
+            <li><a data-label="CONTACT" href="#">CONTACT</a></li>
+        </ul>
+    </div>
+</header>
+
+<!--========================================================= HERO / BANNER (slider) -->
+<section class="banner slider fullbleed" data-autoplay="6000" aria-label="Intro banner">
+    <div class="slides">
+        <div class="slide is-active">
+            <div class="center">
+                <div class="banner_content">
+                    <h1><span class="ll">Simple, Beautiful</span> <span class="lb">and Amazing</span></h1>
+                    <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eget nunc vitae tellus luctus ullamcorper. Nam porttitor ullamcorper felis at convallis. Aenean ornare vestibulum nisi fringilla lacinia. Nullam pulvinar sollicitudin velit id laoreet. Quisque non rhoncus sem.</p>
+                    <div class="banner_buttons">
+                        <a class="btn-download" href="#">DOWNLOAD</a>
+                        <a class="btn-learn" href="#">LEARN MORE</a>
+                    </div>
+                    <div class="store-row">
+                        <p class="avail">Aavailable on :</p>
+                        <div class="store-icons">
+                            <div class="store-icon"><i class="fab fa-apple"></i></div>
+                            <div class="store-icon"><i class="fab fa-google-play"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="center">
+                <div class="banner_content">
+                    <h1><span class="ll">Simple, Beautiful</span> <span class="lb">and Amazing</span></h1>
+                    <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eget nunc vitae tellus luctus ullamcorper. Nam porttitor ullamcorper felis at convallis. Aenean ornare vestibulum nisi fringilla lacinia. Nullam pulvinar sollicitudin velit id laoreet. Quisque non rhoncus sem.</p>
+                    <div class="banner_buttons">
+                        <a class="btn-download" href="#">DOWNLOAD</a>
+                        <a class="btn-learn" href="#">LEARN MORE</a>
+                    </div>
+                    <div class="store-row">
+                        <p class="avail">Aavailable on :</p>
+                        <div class="store-icons">
+                            <div class="store-icon"><i class="fab fa-apple"></i></div>
+                            <div class="store-icon"><i class="fab fa-google-play"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="center">
+                <div class="banner_content">
+                    <h1><span class="ll">Simple, Beautiful</span> <span class="lb">and Amazing</span></h1>
+                    <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eget nunc vitae tellus luctus ullamcorper. Nam porttitor ullamcorper felis at convallis. Aenean ornare vestibulum nisi fringilla lacinia. Nullam pulvinar sollicitudin velit id laoreet. Quisque non rhoncus sem.</p>
+                    <div class="banner_buttons">
+                        <a class="btn-download" href="#">DOWNLOAD</a>
+                        <a class="btn-learn" href="#">LEARN MORE</a>
+                    </div>
+                    <div class="store-row">
+                        <p class="avail">Aavailable on :</p>
+                        <div class="store-icons">
+                            <div class="store-icon"><i class="fab fa-apple"></i></div>
+                            <div class="store-icon"><i class="fab fa-google-play"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="slider-arrow slider-prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-arrow slider-next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+    <div class="slider-dots"></div>
+</section>
+
+<!--========================================================= FEATURES -->
+<section class="features fullbleed">
+    <div class="center">
+        <h2 class="section-title">summarise the features</h2>
+        <p class="section-sub">summarise what your product is all about</p>
+        <div class="feat-row">
+            <div class="feat-box">
+                <div class="feat-icon"><i class="fas fa-layer-group"></i></div>
+                <h3 class="feat-title">Attractive Layout</h3>
+                <p class="feat-body">Nunc cursus libero purus ac congue arcu cursus ut sed vitae pulvinar massa idporta nequetiam elerisque mi id faucibus iaculis vitae pulvinar.</p>
+            </div>
+            <div class="feat-box">
+                <div class="feat-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3 class="feat-title">Fresh Design</h3>
+                <p class="feat-body">Nunc cursus libero purus ac congue arcu cursus ut sed vitae pulvinar massa idporta nequetiam elerisque mi id faucibus iaculis vitae pulvinar.</p>
+            </div>
+            <!-- Item 3: charcoal circle per spec -->
+            <div class="feat-box">
+                <div class="feat-icon dark"><i class="fam fa-comments-alt"></i></div>
+                <h3 class="feat-title">multipurpose</h3>
+                <p class="feat-body">Nunc cursus libero purus ac congue arcu cursus ut sed vitae pulvinar massa idporta nequetiam elerisque mi id faucibus iaculis vitae pulvinar.</p>
+            </div>
+            <div class="feat-box">
+                <div class="feat-icon"><i class="far fa-comment-alt"></i></div>
+                <h3 class="feat-title">Easy to customize</h3>
+                <p class="feat-body">Nunc cursus libero purus ac congue arcu cursus ut sed vitae pulvinar massa idporta nequetiam elerisque mi id faucibus iaculis vitae pulvinar.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--========================================================= GALLERY -->
+<section class="gallery fullbleed">
+    <div class="center">
+        <h2 class="section-title">show the gallery</h2>
+        <p class="section-sub">summarise what your product is all about</p>
+        <div class="gallery-row">
+            <div class="gallery-box">
+                <div class="photo-box">
+                    <div class="photo"></div>
+                    <div class="blue-overlay"><i class="fas fa-plus"></i></div>
+                    <div class="photo-label">SCREEN SHOT #1</div>
+                </div>
+                <p class="feat-body">Nunc cursus libero purus ac congue arcu cursus ut sed vitae pulvinar massa idporta nequetiam elerisque mi id faucibus iaculis vitae pulvinar.</p>
+            </div>
+            <div class="gallery-box">
+                <div class="photo-box">
+                    <div class="photo"></div>
+                    <div class="blue-overlay"><i class="fas fa-plus"></i></div>
+                    <div class="photo-label">SCREEN SHOT #2</div>
+                </div>
+                <p class="feat-body">Nunc cursus libero purus ac congue arcu cursus ut sed vitae pulvinar massa idporta nequetiam elerisque mi id faucibus iaculis vitae pulvinar.</p>
+            </div>
+            <div class="gallery-box">
+                <div class="photo-box">
+                    <div class="photo"></div>
+                    <div class="blue-overlay"><i class="fas fa-plus"></i></div>
+                    <div class="photo-label">SCREEN SHOT #3</div>
+                </div>
+                <p class="feat-body">Nunc cursus libero purus ac congue arcu cursus ut sed vitae pulvinar massa idporta nequetiam elerisque mi id faucibus iaculis vitae pulvinar.</p>
+            </div>
+            <div class="gallery-box">
+                <div class="photo-box">
+                    <div class="photo"></div>
+                    <div class="blue-overlay"><i class="fas fa-plus"></i></div>
+                    <div class="photo-label">SCREEN SHOT #4</div>
+                </div>
+                <p class="feat-body">Nunc cursus libero purus ac congue arcu cursus ut sed vitae pulvinar massa idporta nequetiam elerisque mi id faucibus iaculis vitae pulvinar.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--========================================================= VIDEO -->
+<section class="video fullbleed">
+    <div class="video-bg"><img src="img/watch.jpg" alt=""></div>
+    <div class="center">
+        <div class="play"><i class="fas fa-play"></i></div>
+        <h2 class="video-title">Watch the best Technology in <span>Action</span></h2>
+        <p class="video-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eget nunc vitae tellus luctus ullamcorper. Nam porttitor ullamcorper felis at convallis. Aenean ornare vestibulum nisi fringilla lacinia. Nullam pulvinar sollicitudin velit id laoreet. Quisque non rhoncus sem.</p>
+    </div>
+</section>
+
+<!--========================================================= PRICES (3 across, centre featured) -->
+<section class="prices">
+    <div class="center">
+        <h2 class="section-title">choose your price</h2>
+        <p class="section-sub">summarise what your product is all about</p>
+        <div class="price-grid">
+            <div class="pack-card basic">
+                <h3 class="pack-label">basic package</h3>
+                <div class="pack-price"><span>20$</span></div>
+                <!-- PSD shows the list as stacked lines (basic/advanced = 3 lines) -->
+                <p class="pack-list">Nullam suscipit vitae<br>Etiam faucibus<br>Vivamus viverra</p>
+                <a class="btn-purchase" href="#">purchase</a>
+            </div>
+            <!-- Centre card: professional — wider, taller (raised), blue accent -->
+            <div class="pack-card featured">
+                <h3 class="pack-label">professional package</h3>
+                <div class="pack-price"><span>25$</span></div>
+                <!-- professional has a 4th line "Praesent pharetra" per psd-spec.json -->
+                <p class="pack-list">Nullam suscipit vitae<br>Etiam faucibus<br>Vivamus viverra<br>Praesent pharetra</p>
+                <a class="btn-purchase" href="#">purchase</a>
+            </div>
+            <div class="pack-card advanced">
+                <h3 class="pack-label">advanced package</h3>
+                <div class="pack-price"><span>30$</span></div>
+                <!-- PSD shows the list as stacked lines (basic/advanced = 3 lines) -->
+                <p class="pack-list">Nullam suscipit vitae<br>Etiam faucibus<br>Vivamus viverra</p>
+                <a class="btn-purchase" href="#">purchase</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--========================================================= TESTIMONIALS (slider) -->
+<section class="testimonials fullbleed">
+    <div class="center">
+        <h2 class="section-title">Testimonials</h2>
+        <div class="testimonial-slider slider" data-autoplay="7000" aria-label="Testimonials">
+            <div class="slides">
+                <div class="slide is-active">
+                    <div class="t-card">
+                        <div class="hex-avatar">
+                            <img class="hex" src="img/base.svg" alt="">
+                            <img class="avatar" src="img/icon.svg" alt="">
+                        </div>
+                        <div class="t-quote">
+                            <p class="quote">Praesent lobortis lectus eget libero blandit venenatis. In blandit tortor vel congue malesuada. Suspendisse molestie lobortis lorem dignissim pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                            <p class="author">John Doe<br>from some company</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="t-card">
+                        <div class="hex-avatar">
+                            <img class="hex" src="img/base.svg" alt="">
+                            <img class="avatar" src="img/icon.svg" alt="">
+                        </div>
+                        <div class="t-quote">
+                            <p class="quote">Praesent lobortis lectus eget libero blandit venenatis. In blandit tortor vel congue malesuada. Suspendisse molestie lobortis lorem dignissim pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                            <p class="author">Jane Roe<br>from another company</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="t-card">
+                        <div class="hex-avatar">
+                            <img class="hex" src="img/base.svg" alt="">
+                            <img class="avatar" src="img/icon.svg" alt="">
+                        </div>
+                        <div class="t-quote">
+                            <p class="quote">In blandit tortor vel congue malesuada. Suspendisse molestie lobortis lorem dignissim pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent lobortis lectus eget libero blandit venenatis.</p>
+                            <p class="author">Sam Poe<br>from some startup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-dots testimonial-dots"></div>
+        </div>
+    </div>
+</section>
+
+<!--========================================================= DOWNLOAD BAND -->
+<section class="download fullbleed">
+    <div class="center">
+        <h2 class="download-title">Do you Like this app?</h2>
+        <a class="btn-download-now" href="#">download now</a>
+    </div>
+</section>
+
+<!--========================================================= CONTACT + MAP -->
+<section class="contact fullbleed">
+    <div class="map">
+        <iframe title="Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5080.9364906242035!2d-73.93161451660241!3d40.78087218112843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25f53ef086aa3%3A0xfbd9f7d263b14ef9!2sHog%20Back!5e0!3m2!1sen!2sbd!4v1613961773134!5m2!1sen!2sbd" style="border:0;" allowfullscreen=""></iframe>
+    </div>
+    <div class="contact-panel">
+        <h3 class="contact-title">Contact</h3>
+        <form>
+            <input type="text" class="textbox" placeholder="Your name">
+            <input type="text" class="textbox" placeholder="Your email">
+            <input type="text" class="textbox" placeholder="Subject">
+            <input type="text" class="message" placeholder="Message">
+            <input type="button" class="send-button" value="Send">
+        </form>
+    </div>
+</section>
+
+<!--========================================================= FOOTER -->
+<footer class="site-footer fullbleed">
+    <div class="center footer-inner">
+        <a class="copyright" href="#">Copyright &copy; 2013 | bazinger | All Rights Reserved</a>
+        <div class="footer-links">
+            <a class="terms" href="#">Terms of Service</a>
+            <span>｜</span>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/slider.js"></script>
+</body>
+</html>

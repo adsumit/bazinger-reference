@@ -1,0 +1,708 @@
+/* ============================================================================
+   Bazinger — raw responsive build, PSD-accurate.
+   Source of truth: DESIGN-SPEC.md (extracted from bazinger_UPDATED.psd).
+
+   WHY DESKTOP-FIRST HERE (the opposite of a normal mobile-first build):
+   the brief demands that at content width >= 1170px the page match the PSD
+   EXACTLY, and that no desktop value ever drift. The safest way to guarantee
+   that is to make the exact PSD values the DEFAULT (base, no media query), so
+   they always apply at >=1170px. Everything below 1170px is then an explicit
+   `max-width` override — our own responsive design work, which can never touch
+   the desktop numbers because those live outside any query.
+
+   Letter-spacing note: the PSD lists tracking in 1/1000 em units. Conversion:
+     letter-spacing(px) = font-size(px) * tracking / 1000
+   e.g. logo 36px @ -40 tracking -> 36 * -40/1000 = -1.44px. Each value below
+   shows that arithmetic in a comment so the source stays auditable.
+   ========================================================================== */
+
+/*============================================================ FONTS (@font-face)
+   Load the ORIGINAL .ttf files from /font. We declare ONE family per typeface
+   and switch weights/styles via font-weight/font-style — the idiomatic way to
+   wire up a font, and it keeps the rest of the CSS readable (font-weight:900
+   instead of a separate "Lato-Black" family name). No Google Fonts, no system
+   fonts (except Arial, allowed for the contact placeholders only). */
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 300; src: url(../font/Lato-Light.ttf)   format('truetype'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; src: url(../font/Lato-Regular.ttf) format('truetype'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; src: url(../font/Lato-Bold.ttf)    format('truetype'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 900; src: url(../font/Lato-Black.ttf)   format('truetype'); }
+@font-face { font-family: 'Lato'; font-style: italic; font-weight: 700; src: url(../font/Lato-BoldItalic.ttf) format('truetype'); }
+@font-face { font-family: 'Droid Sans'; font-weight: 400; src: url(../font/DroidSans.ttf)      format('truetype'); }
+@font-face { font-family: 'Droid Sans'; font-weight: 700; src: url(../font/DroidSans-Bold.ttf) format('truetype'); }
+
+/*============================================================ DESIGN TOKENS
+   Exact palette from DESIGN-SPEC.md, as CSS custom properties so a colour is
+   defined once and reused by name (change here -> changes everywhere). */
+:root {
+    --brand:        #4BCAFF;          /* links, active nav, icon circles, accents, pro pricing */
+    --charcoal:     #414042;          /* dark headings / dark icon circle / footer / download band */
+    --charcoal-btn: #414143;          /* dark buttons (send) */
+    --body-gray:    #838383;          /* feature/gallery card paragraphs */
+    --muted:        #D7D7D7;          /* pricing list text + basic/advanced labels */
+    --green:        #91C46B;          /* basic package band + PURCHASE (psd-fixes #4) */
+    --orange:       #FD7C00;          /* advanced package band + PURCHASE (psd-fixes #4) */
+    --gold:         #FCB733;          /* nav hover / alt state */
+    --send:         #72B3CC;          /* "Send" label */
+    --placeholder:  #D3D3D3;          /* contact input placeholders */
+    --white:        #FFFFFF;
+    --white-btn:    #FEFEFE;          /* LEARN MORE / PURCHASE label white */
+    /* Header/Menu/Base is #070707 at 30% opacity (psd-fixes #1) — a subtle dark
+       tint over the hero, not a solid navy bar. */
+    --header-bg:    rgba(7, 7, 7, 0.30);
+}
+
+/*============================================================ RESET / BASE */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+a { text-decoration: none; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+body {
+    font-family: 'Lato', sans-serif;  /* body text = Lato Regular */
+    font-weight: 400;
+    color: var(--charcoal);
+    overflow-x: hidden;               /* featured-card pop + full-bleed bg never spawn a sideways scrollbar */
+    -webkit-font-smoothing: antialiased;
+}
+
+/*============================================================ LAYOUT
+   .fullbleed = a section that spans 100% of the viewport (its background runs
+   edge to edge). .center = the 1170px content cap, centred. At >=1170px the
+   container is exactly 1170 with NO side padding, so "content width" hits 1170
+   right at a 1170px viewport (matching the spec's reference width). Padding is
+   added back only below 1170 (see media queries). */
+.fullbleed { width: 100%; }
+.center {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+}
+
+/* Shared section title + subtitle (features / gallery / prices / testimonials) */
+.section-title {
+    font-weight: 900;                 /* Lato Black */
+    font-size: 36px;
+    color: var(--charcoal);
+    text-align: center;
+}
+.section-sub {
+    font-weight: 300;                 /* Lato Light */
+    font-size: 20px;
+    color: var(--charcoal);
+    text-align: center;
+}
+
+/*============================================================ HEADER / NAV
+   Transparent translucent-navy bar sitting OVER the hero. Logo left, nav right. */
+.site-header {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100px;
+    background-color: var(--header-bg);     /* rgba(7,7,7,0.30) */
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.20); /* 1px bottom hairline */
+    z-index: 100;
+}
+.nav-inner {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+/* Text logo in Droid Sans Bold (per spec): "ba" white, "zinger" brand blue,
+   36px, tracking -40 -> -1.44px. The small signal arc above is fa-wifi. */
+/* Centre the WORDMARK in the navbar (not the whole logo box). The arc is taken
+   out of flow (absolute, above the word) so it doesn't drag the word down — the
+   word ends up vertically centred (~y49) with the arc poking above it. */
+.logo { position: relative; display: inline-flex; align-items: center; line-height: 1; }
+.logo .arc { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 1px; font-size: 15px; color: var(--brand); }
+.logo .logo-text {
+    font-family: 'Droid Sans', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    letter-spacing: -1.44px;          /* 36 * -40 / 1000 */
+}
+.logo .ba     { color: var(--white); }
+.logo .zinger { color: var(--brand); }
+
+/* Hamburger (mobile only; revealed < 992px in the media queries) */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px; height: 42px;
+    padding: 9px;
+    background: none;
+    border: 1px solid rgba(76, 202, 255, 0.5);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.nav-toggle span { display: block; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.85); transition: 0.25s; }
+.nav-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+.nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav-menu { display: flex; align-items: stretch; height: 100%; } /* links fill the navbar height */
+.nav-menu li { margin-left: 35.8px; display: flex; } /* the PSD nav spacing (original 17.9px L+R) */
+.nav-menu a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;               /* text vertically centred; bar sits at the TOP, not on the text */
+    height: 100%;
+    font-family: 'Droid Sans', sans-serif;
+    font-weight: 400;                  /* DroidSans regular */
+    font-size: 13px;                   /* nav items 13px */
+    color: var(--white);
+    text-transform: uppercase;
+    transition: color 300ms ease;      /* matches the bar's opacity transition */
+}
+/* Hover = COLOUR ONLY (no weight change -> no layout shift, so the ::after width
+   reserver is no longer needed). Active (clicked) = colour + DroidSans-Bold. */
+.nav-menu a:hover  { color: var(--brand); }
+.nav-menu a.active { color: var(--brand); font-weight: 700; }
+/* Top bar: #4BCAFF, 2px, navbar TOP edge, width = the link's own text. Defined in
+   the BASE state (hidden) so it can fade IN over 300ms on hover/active. */
+.nav-menu a::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: #4BCAFF;
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+.nav-menu a:hover::before,
+.nav-menu a.active::before { opacity: 1; }
+
+/*============================================================ SLIDER (shared)
+   Banner + testimonials reuse this. Slides are grid-stacked in one cell and
+   cross-faded with opacity (no transforms, auto-height). */
+.slider { position: relative; }
+.slider .slides { display: grid; }
+.slider .slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.6s ease; }
+.slider .slide.is-active { opacity: 1; visibility: visible; }
+
+/* Hero arrows: ~58px circles, vertically centred, at the left & right edges */
+/* Default: white circle at 20% opacity + white chevron. Hover inverts: solid blue
+   circle + dark chevron. Both arrows are default until hovered. */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px; height: 56px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 300ms ease, color 300ms ease;
+}
+.slider-arrow:hover { background: #4BCAFF; color: #143C4A; }
+/* Anchor to the centered 1170 content (not the viewport edge): 670 = half of 1170
+   (585) + 85px gutter, so the arrows hug the content on any width. */
+.slider-prev { left:  calc(50% - 670px); right: auto; }
+.slider-next { right: calc(50% - 670px); left: auto; }
+
+/* Dots near hero bottom-centre; the ACTIVE dot is wider (spec) */
+.slider-dots {
+    position: absolute;
+    left: 0; bottom: 26px;
+    width: 100%;
+    display: flex;
+    align-items: center;        /* keep the larger active dot on the same centre line */
+    justify-content: center;
+    gap: 9px;
+    z-index: 5;
+}
+/* Hero dots = circles: inactive small white outline, active larger solid blue. */
+.slider-dots button {
+    width: 13px; height: 13px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid #fff;
+    cursor: pointer;
+    transition: 0.25s;
+}
+.slider-dots button.is-active { width: 17px; height: 17px; background: var(--brand); border-color: var(--brand); }
+
+/*============================================================ HERO / BANNER */
+.banner { position: relative; }
+.banner .slide {
+    /* PSD-exact desktop height: 800px from the top (px, per the units rule). Below
+       1170 it switches to a fluid aspect-ratio (see media query). */
+    height: 800px;
+    /* cover = the most zoomed-out that still fills (no gaps); position nudged to
+       center 45% to frame the horizon glow like the PSD. */
+    background: url(../img/banner.jpg) center 45% / cover no-repeat;
+    border-bottom: 4px solid var(--brand);
+}
+.banner .center {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;        /* copy lives in the right half (PSD) */
+}
+.banner_content { width: 58.333%; color: var(--white); }
+
+/* Hero heading: ONE line, 48px. Two INLINE spans for the two weights:
+   "Simple, Beautiful " Lato-Light + "and Amazing" Lato-Bold. nowrap keeps it one line. */
+.banner_content h1 { font-size: 48px; font-weight: 300; line-height: 1.15; white-space: nowrap; text-shadow: 0 1px 3px rgba(25, 22, 24, 0.36); }
+.banner_content .ll { font-weight: 300; }   /* Light */
+.banner_content .lb { font-weight: 700; }   /* Bold, inline (same line) */
+.banner_content .lead {
+    font-weight: 300;                 /* Lato Light */
+    font-size: 18px;
+    padding-top: 22px;
+}
+.banner_buttons { display: flex; gap: 22px; margin-top: 36px; }
+/* Hero buttons ~198 x 67, Lato Bold 15 */
+.btn-download, .btn-learn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 198px; height: 67px;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 8px;
+    transition: 0.4s;
+}
+.btn-download { color: var(--white); border: 3px solid var(--white); }     /* outline */
+.btn-download:hover { color: #cbcbcb; border-color: var(--brand); background: rgba(0,0,0,0.4); }
+.btn-learn { color: var(--white-btn); background: var(--brand); border-bottom: 5px solid #277697; } /* blue */
+.btn-learn:hover { background: rgba(36,36,36,0.58); border-bottom-color: rgba(0,0,0,0.35); }
+
+.store-row { display: flex; align-items: center; gap: 22px; margin-top: 38px; }
+.store-row .avail { font-weight: 300; font-size: 18px; }  /* "Aavailable on :" — PSD typo kept */
+.store-icons { display: flex; gap: 14px; }
+.store-icon {
+    display: grid; place-items: center;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: #000;
+    color: var(--brand);
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+.store-icon:hover { background: var(--white); color: #000; }
+
+/*============================================================ FEATURES
+   Full-bleed light tint; 4 icon-circle cards across the 1170 container. */
+.features { background: #f9f9f9; padding: 70px 0 95px; border-bottom: 3px solid #f0f0f0; }
+.features .section-sub { padding-bottom: 64px; }
+.feat-row { display: flex; justify-content: space-between; gap: 20px; }
+.feat-box { flex: 1; text-align: center; cursor: pointer; }
+/* Icon circle ~173px diameter (163 fill + 5px ring = 173). Item 3 is charcoal. */
+.feat-icon {
+    width: 163px; height: 163px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--brand);
+    border: 5px solid #efefef;
+    display: grid; place-items: center;
+    transition: 0.25s;
+}
+.feat-icon.dark { background: var(--charcoal); }       /* "multipurpose" circle */
+.feat-icon i { font-size: 70px; color: var(--white); }
+.feat-box:hover .feat-icon { background: var(--charcoal); }
+.feat-box:hover .feat-icon.dark { background: var(--brand); } /* invert the already-dark one on hover */
+.feat-title {
+    font-weight: 700;                 /* Lato Bold 15 */
+    font-size: 15px;
+    text-transform: uppercase;
+    padding: 32px 0 22px;
+    color: var(--charcoal);
+}
+.feat-box:hover .feat-title { color: var(--brand); }   /* active title -> brand blue */
+/* The PSD shows feature 3 ("multipurpose") in its ACTIVE state — charcoal circle
+   AND a brand-blue title — so it's blue persistently, not only on hover. */
+.feat-box:nth-of-type(3) .feat-title { color: var(--brand); }
+.feat-body {
+    font-weight: 400;                 /* Lato Regular 13 */
+    font-size: 13px;
+    line-height: 21px;
+    color: var(--body-gray);
+    text-align: center;               /* feature + gallery card body centred */
+    padding: 0 18px;
+}
+
+/*============================================================ GALLERY
+   4 screenshot cards; image ~273x202 with a label bar overlapping its bottom. */
+.gallery { background: #fff; padding: 70px 0 80px; }
+.gallery .section-sub { padding-bottom: 60px; }
+/* No `gap` here on purpose: gap counts as occupied width and would force the
+   fixed 273px images to flex-shrink if the container loses even a few px to the
+   scrollbar at the 1170 boundary. justify-content:space-between distributes the
+   leftover room instead (free space, not occupied), so the images stay 273. */
+.gallery-row { display: flex; justify-content: space-between; }
+.gallery-box { width: 273px; flex-shrink: 0; } /* never shrink below the spec size */
+.photo-box {
+    position: relative;
+    overflow: hidden;
+    width: 273px; height: 202px;
+    border-radius: 10px;          /* [RADIUS] gallery box = 10px (original 2017 css) */
+    background: #555657;          /* psd-fixes #3: items 2–4 sit on a #555657 grey base */
+}
+/* Image is a BACKGROUND on a child .photo at 160% zoom + center-crop (measured:
+   the PSD renders the blurry JPG at 1.6x the box; object-fit:cover is not enough). */
+.photo { width: 100%; height: 100%; background: url(../img/image.jpg) center / 160% no-repeat; }
+/* psd-fixes #3: featured Item 1 = image at 40% opacity over a #4E9ABA blue base,
+   with the "+" permanently shown (its blue tint comes from the base, not the overlay). */
+.gallery-box:first-child .photo-box { background: #4E9ABA; }
+.gallery-box:first-child .photo { opacity: 0.4; }
+.gallery-box:first-child .blue-overlay { opacity: 1; background: transparent; }
+.blue-overlay {
+    position: absolute; inset: 0;
+    border-radius: 10px;          /* [RADIUS] = 10px (original 2017 css) */
+    background: rgba(75, 202, 255, 0.43);
+    opacity: 0;
+    transition: 0.2s;
+    cursor: pointer;
+    display: grid; place-items: center;
+}
+.photo-box:hover .blue-overlay { opacity: 1; }
+/* The "+" reveal glyph: 24px white, ~11px ABOVE the box vertical centre. */
+.blue-overlay i { font-size: 24px; color: var(--white); transform: translateY(-11px); text-shadow: 0 1px 3px rgba(25, 22, 24, 0.44); transition: 0.5s; }
+.blue-overlay i:hover { color: var(--white); }
+/* Label bar overlapping the image bottom. The PSD spec is authoritative on the
+   conflict noted earlier: psd-spec.json puts the "SCREEN SHOT #n" TEXT at
+   #4BCAFF, which only reads on a DARK bar — so the bar is the translucent
+   charcoal-grey and the label is brand blue (Lato Bold 15). */
+/* psd-fixes #3: label bar 54px tall, 65% opacity, dark translucent -> effective
+   ≈ #5F6B70 (normal) / #597886 (featured Item 1). Dark bar + #4BCAFF text. */
+.photo-label {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 54px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(95, 107, 112, 0.65); /* [SAMPLED] effective #5F6B70 @ 65% */
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--brand);                  /* #4BCAFF SCREEN SHOT label */
+}
+.gallery-box:first-child .photo-label { background: rgba(89, 120, 134, 0.65); } /* [SAMPLED] #597886 */
+.gallery-box .feat-body { padding-top: 22px; }
+
+/*============================================================ VIDEO
+   Full-bleed photo bg with a brand tint, centred play icon + heading + copy. */
+/* psd-fixes #2: NOT bright cyan. The PSD reads the band as a muted dark teal-blue
+   (≈ #5E8DA0) — the street photo at 60% over a dark base. We reproduce it with a
+   dark teal overlay (this section's bg colour) sitting over the photo behind it. */
+.video { position: relative; overflow: hidden; height: 550px; background-color: rgba(20, 55, 70, 0.45); transition: 0.8s; } /* PSD-exact 550px (desktop) */
+.video:hover { background-color: rgba(20, 55, 70, 0.30); }
+.video-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.video .center { height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; } /* content centred in the 550px band */
+.play {
+    width: 120px; height: 80px;
+    margin: 0 auto 46px;
+    display: grid; place-items: center;
+    border: 2px solid var(--white);
+    border-radius: 10px;
+    color: var(--white);
+    cursor: pointer;
+    transition: 0.25s;
+}
+.play:hover { text-shadow: 1px 1px 20px var(--white); }
+.play i { font-size: 35px; margin-left: 4px; }
+.video-title { font-weight: 300; font-size: 48px; color: var(--white); text-shadow: 0 1px 3px rgba(25, 22, 24, 0.36); } /* Lato Light + Bold span */
+.video-title span { font-weight: 700; }
+.video-text { font-weight: 300; font-size: 18px; color: var(--white); padding: 26px 20% 0; }
+
+/*============================================================ PRICES
+   3 cards across; centre "professional" card is wider AND taller (raised).
+   align-items:flex-end bottom-aligns the row, so the taller centre card pops UP. */
+.prices { padding: 70px 0 95px; border-bottom: 1px solid #ededed; }
+.prices .section-sub { padding-bottom: 70px; }
+/* psd-fixes #4: side cards 302x418, band 302x119, button 175x53; centre
+   (professional) card 373x458 (71px wider, 40px taller), band 373x119, button
+   174x52. align-items:center so the taller centre card protrudes ~20px above &
+   below the side cards. Card bg #F9F9F9, border 1px solid #DAD7D7.
+   [RADIUS] card = 5px (original 2017 css); band + button = none/square (2017 css). */
+.price-grid { display: flex; justify-content: center; align-items: center; gap: 32px; }
+.pack-card {
+    display: flex; flex-direction: column;   /* label | band | list(fills) | button */
+    width: 302px; min-height: 418px;
+    background: #F9F9F9;
+    border: 1px solid #DAD7D7;
+    border-radius: 5px;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.pack-card:hover { transform: translateY(-6px); }
+.pack-card.featured { width: 373px; min-height: 458px; }
+
+.pack-label { font-weight: 700; font-size: 17px; letter-spacing: -0.51px; color: var(--muted); /* 17 * -30/1000 */
+    height: 78px; line-height: 78px; text-transform: uppercase; }
+.featured .pack-label { font-size: 22px; letter-spacing: -0.66px; color: var(--brand); } /* 22 * -30/1000; height stays 78 so the band aligns */
+
+/* Band: full card width, 119px tall on BOTH side and centre cards (psd-fixes #4).
+   Big number Droid Sans Bold 85, white, drop shadow, tracking -50 -> -4.25px. */
+.pack-price {
+    height: 119px; line-height: 119px;
+    font-family: 'Droid Sans', sans-serif;
+    font-weight: 700;
+    font-size: 85px;
+    letter-spacing: -4.25px;
+    color: var(--white);
+    text-shadow: 0 1px 2px rgba(25, 22, 24, 0.30);
+}
+
+.pack-list {
+    flex: 1;                             /* fills the gap between band and button */
+    font-weight: 700; font-size: 18px;   /* Lato Bold 18 */
+    color: var(--muted);
+    line-height: 38px;
+    padding: 26px 44px 0;
+}
+.featured .pack-list { color: var(--brand); }
+
+.btn-purchase {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 175px; height: 53px;          /* side: 175x53 */
+    margin: 0 auto 40px;
+    font-weight: 700; font-size: 15px;
+    text-transform: uppercase;
+    color: var(--white-btn);
+    transition: 0.4s;
+}
+.featured .btn-purchase { width: 174px; height: 52px; } /* centre: 174x52 */
+/* per-package accent colours */
+.basic    .pack-price, .basic    .btn-purchase { background: var(--green); }
+.basic:hover .pack-label, .basic:hover .pack-list { color: var(--green); }
+.basic    .btn-purchase:hover { background: #6d9151; }
+.featured .pack-price, .featured .btn-purchase { background: var(--brand); }
+.featured:hover .pack-label, .featured:hover .pack-list { color: var(--brand); }
+.featured .btn-purchase:hover { background: #3a98bf; }
+.advanced .pack-price, .advanced .btn-purchase { background: var(--orange); }
+.advanced:hover .pack-label, .advanced:hover .pack-list { color: var(--orange); }
+.advanced .btn-purchase:hover { background: #bf5e00; }
+
+/*============================================================ TESTIMONIALS
+   Full-bleed tint; hexagon badge + quote, dot nav below. */
+.testimonials { background: #f9f9f9; padding: 60px 0 70px; }
+.testimonials .section-title { margin-bottom: 10px; }
+.testimonial-slider { padding-bottom: 50px; }
+/* hexagon (143x161) + 38px gap + 333px text box = one ~514px group, CENTERED in
+   the container (not space-between); hexagon & text vertically centred to each other. */
+.t-card { display: flex; align-items: center; justify-content: center; gap: 38px; padding: 36px 10px 10px; }
+/* Hexagon = base.svg (blue hexagon + 7px white ring) + icon.svg (white avatar),
+   the avatar centred inside, drop-shadow on the wrapper. */
+/* Sharp (zero blur) but LIGHT GREY: 0.1 black ≈ #E0E0E0 on the #F9F9F9 section
+   (0.3 rendered ~#AEAEAE, read as black). Bottom edge only, nothing above. */
+.hex-avatar { position: relative; width: 143px; height: 161px; flex-shrink: 0; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.1)); }
+.hex-avatar .hex { width: 100%; height: 100%; display: block; }
+.hex-avatar .avatar { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 94px; height: 93px; }
+.t-quote { width: 333px; text-align: left; } /* quote LEFT (author overrides to right) */
+/* Quote = Lato Bold UPRIGHT; author line = Lato Bold-Italic, right-aligned.
+   (psd-spec: quote run is 'Lato-Bold', author run is 'Lato-BoldItalic'.) 14px,
+   brand blue, tracking -10 -> -0.14px. */
+.t-quote .quote { font-weight: 700; font-style: normal; font-size: 14px; letter-spacing: -0.14px; color: var(--brand); line-height: 20px; }
+.t-quote .author { font-weight: 700; font-style: italic; text-align: right; font-size: 14px; letter-spacing: -0.14px; color: var(--brand); margin-top: 12px; }
+.testimonial-dots { position: static; margin-top: 30px; }
+/* psd-fixes #5: three 53 x 9px #4BCAFF bars; active 100% / inactive 32% opacity.
+   [RADIUS] none in 2017 css (was an icon) -> 1px by eye. */
+.testimonial-dots button { width: 53px; height: 9px; background: #4BCAFF; border: none; opacity: 0.32; border-radius: 1px; }
+.testimonial-dots button.is-active { width: 53px; height: 9px; opacity: 1; }
+
+/*============================================================ DOWNLOAD BAND
+   Full-bleed charcoal. "Do you Like this app?" 55px Lato Bold -2.75px. */
+.download { background: var(--charcoal); }
+.download .center { text-align: center; padding: 56px 0; }
+.download-title {
+    font-weight: 700; font-size: 55px;
+    letter-spacing: -2.75px;          /* 55 * -50/1000 */
+    color: var(--white);
+    text-shadow: 0 1px 3px rgba(25, 22, 24, 0.36);
+    margin-bottom: 46px;
+}
+.btn-download-now {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 67px; padding: 0 44px;
+    font-weight: 700; font-size: 15px;
+    text-transform: uppercase;
+    color: var(--charcoal);           /* dark text on blue */
+    background: var(--brand);
+    border-bottom: 5px solid #277697;
+    border-radius: 8px;
+    transition: 0.25s;
+}
+.btn-download-now:hover { color: var(--white); background: #676767; border-bottom-color: #4b4b4b; }
+
+/*============================================================ CONTACT
+   Full-bleed map; blue form panel floating, centred. */
+.contact { position: relative; }
+.contact .map { width: 100%; height: 645px; overflow: hidden; }
+.contact .map iframe { width: 100%; height: 100%; border: 0; }
+/* psd-fixes #6: panel SOLID #4BCAFF, 327 x 463; drop shadow black 15% 90° dist 2
+   blur 10; outer glow black 20% 1px. [RADIUS] panel = 5px (original 2017 css). */
+.contact-panel {
+    position: absolute;
+    top: 90px; left: 50%;
+    transform: translateX(-50%);
+    width: min(327px, 90vw);
+    min-height: 463px;
+    /* 27px left / 26px right -> 274px inner = field width exactly; also centres the
+       "Contact" title with ~100/99px side gaps. */
+    padding: 14px 26px 16px 27px;
+    text-align: center;
+    background: rgba(75, 202, 255, 0.8);          /* semi-transparent: map shows through faintly */
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15),  /* drop shadow (full strength, separate from fill) */
+                0 0 0 1px rgba(0, 0, 0, 0.20);   /* 1px outer dark edge */
+}
+.contact-title { font-weight: 700; font-size: 36px; color: var(--white); padding: 8px 0 0; margin-bottom: 27px; } /* 27px title -> first field */
+/* Inputs: 274 wide, white, faint drop shadow (black 6%, dist 1px). [RADIUS] = 4px
+   (2017). Scoped to type=text so it doesn't override the Send button below. */
+.contact-panel input[type="text"] { width: 274px; border: 0; border-radius: 4px; background: var(--white); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06); }
+.contact-panel .textbox { height: 38px; margin: 0 auto 15px; }     /* 15px between every field */
+.contact-panel .message  { height: 148px; padding: 0 0 110px; margin: 0 auto 20px; } /* 20px Message -> Send */
+/* Placeholders: Arial 14, #D3D3D3 (the one place a system font is allowed) */
+.contact-panel ::placeholder { font-family: Arial, sans-serif; font-size: 14px; color: var(--placeholder); text-align: center; }
+/* Send: #414042 charcoal, 193 x 48, drop shadow + 1px stroke. [RADIUS] = 5px (2017). */
+.send-button {
+    width: 193px; height: 48px;
+    font-weight: 700; font-size: 15px;  /* Lato Bold 15 */
+    color: var(--send);                 /* #72B3CC */
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.40);
+    background: var(--charcoal);         /* #414042 */
+    border: 1px solid #313032;          /* 1px stroke */
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: 0.25s;
+}
+.send-button:hover { background: var(--white); color: #3e3e3e; border-color: #c1c1c1; }
+
+/*============================================================ FOOTER
+   Full-bleed charcoal; copyright left, links right, Lato Regular 12 white. */
+.site-footer { background: var(--charcoal); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; height: 105px; }
+/* psd-fixes #7: text is #FEFEFE/#FFFFFF at 25% LAYER opacity — i.e.
+   rgba(254,254,254,0.25) (≈ #8C8C8C effective), NOT a solid grey. Lato-Regular 12. */
+.site-footer a, .footer-links span {
+    font-weight: 400; font-size: 12px; color: rgba(254, 254, 254, 0.25);
+    transition: 0.25s;
+}
+.site-footer a:hover { color: rgba(254, 254, 254, 0.55); }
+
+/* ============================================================================
+   RESPONSIVE — everything below is OUR design work for < 1170px. None of it
+   touches the desktop numbers above (those have no media query, so they own
+   every width >= 1170px). We adapt downward with max-width breakpoints.
+   ========================================================================== */
+
+/* ---- < 1170px : container gains side padding so content stops kissing the
+        edges; the 4-up card rows fold to 2-up; hero copy widens slightly. ---- */
+@media (max-width: 1169.98px) {
+    .center { padding: 0 20px; }
+
+    .banner_content { width: 64%; }
+
+    /* Section heights go FLUID below the PSD-exact desktop width (units rule):
+       the 800px hero tracks the image ratio; the 550px video becomes content-driven. */
+    .banner .slide { height: auto; aspect-ratio: 1480 / 800; min-height: 360px; }
+    .video { height: auto; }
+    .video .center { height: auto; display: block; padding: 80px 0; }
+
+    /* features & gallery: 4 across -> 2 across (a 2-col stage is fine for these;
+       only PRICING is forbidden a 2-col stage). flex-wrap + 50% basis. */
+    .feat-row, .gallery-row { flex-wrap: wrap; }
+    .feat-box { flex: 0 0 calc(50% - 10px); }
+    /* row-gap gives vertical separation once the 4 images wrap to 2 rows
+       (the base layout is a single nowrap row, so it needs no gap). */
+    .gallery-row { justify-content: space-around; row-gap: 36px; }
+
+    /* prices stay 3-across but become fluid so they fit the narrower container;
+       the big number shrinks to avoid overflow. Still 3 across — never 2. */
+    .price-grid { gap: 20px; }
+    .pack-card { width: 31%; }
+    .pack-card.featured { width: 36%; }
+    .pack-price { font-size: 64px; letter-spacing: -3.2px; }
+    .pack-list { padding: 22px 22px; font-size: 16px; }
+    .btn-purchase { width: 84%; }
+}
+
+/* ---- < 992px : navbar collapses to a hamburger; PRICES drop straight to a
+        single column (3 -> 1, no 2-col stage); video text padding eases. ---- */
+@media (max-width: 991.98px) {
+    .site-header { height: 72px; }
+    .nav-toggle { display: inline-flex; }
+
+    /* mobile dropdown menu — reset the desktop "links fill navbar height" rules */
+    .nav-menu {
+        position: absolute;
+        top: 100%; left: 0;
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        background: rgba(19, 30, 41, 0.97);
+        display: none;
+    }
+    .nav-menu.is-open { display: flex; }
+    .nav-menu li { margin: 0; display: block; }
+    .nav-menu a { display: block; height: auto; padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+    /* the bar would span the full-width mobile link; suppress it here */
+    .nav-menu a::before { display: none; }
+
+    /* PRICES: 3 -> 1 column. Cards return to their natural fixed sizes, centred,
+       stacked. No two-column intermediate stage (per the brief). */
+    .price-grid { flex-direction: column; align-items: center; gap: 36px; }
+    .pack-card, .pack-card.featured { width: 302px; }
+    .pack-price { font-size: 85px; letter-spacing: -4.25px; } /* restore full number once stacked */
+    .pack-list { font-size: 18px; padding: 26px 44px; }
+    .btn-purchase { width: 175px; }
+
+    .video-text { padding: 26px 12% 0; }
+}
+
+/* ---- < 768px : single-column feature & gallery cards; hero type scales down
+        so it still fits the short hero; testimonial badge stacks above quote. */
+@media (max-width: 767.98px) {
+    .feat-box { flex: 0 0 100%; }
+    .gallery-box { width: 100%; max-width: 320px; margin: 0 auto; }
+    .gallery-row { gap: 30px; }
+    .photo-box { width: 100%; }
+
+    .banner_content { width: 72%; }
+    .banner_content h1 { font-size: 30px; white-space: normal; } /* allow wrap on narrow screens */
+    .banner_content .lead { font-size: 13px; padding-top: 12px; }
+    .btn-download, .btn-learn { width: 150px; height: 52px; font-size: 12px; }
+    .store-row .avail { font-size: 14px; }
+
+    .section-title { font-size: 28px; }
+    .section-sub { font-size: 16px; }
+    .video-title { font-size: 32px; }
+    .video-text { font-size: 15px; padding: 24px 8% 0; }
+    .download-title { font-size: 34px; letter-spacing: -1.7px; }
+
+    .t-card { flex-direction: column; text-align: center; gap: 22px; }
+    .t-quote { text-align: center; }
+
+    .footer-inner { flex-direction: column; justify-content: center; gap: 4px; height: auto; padding: 18px 0; text-align: center; }
+}
+
+/* ---- < 576px : tightest phones — shrink the hero hardest and the store icons. */
+@media (max-width: 575.98px) {
+    .banner_content { width: 80%; }
+    .banner_content h1 { font-size: 23px; }
+    .banner_content .lead { font-size: 11px; }
+    .banner_buttons { gap: 12px; margin-top: 20px; }
+    .btn-download, .btn-learn { width: 120px; height: 44px; font-size: 10px; }
+    .store-row { gap: 12px; margin-top: 20px; }
+    .store-row .avail { font-size: 12px; }
+    .store-icon { width: 38px; height: 38px; font-size: 18px; }
+
+    .download-title { font-size: 26px; letter-spacing: -1.3px; }
+    .contact .map { height: 560px; }
+}
